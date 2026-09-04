@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anand Pandey — Senior Software Engineer</title>
+<meta name="description" content="Anand Pandey — Senior Software Engineer building AI-native developer tooling and high-performance frontend systems. Walmart, PayPal, Paytm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #edeeea;
+    --surface: #ffffff;
+    --surface-2: #e2e4dd;
+    --ink: #1b2027;
+    --ink-muted: #565f5a;
+    --ink-faint: #8a9188;
+    --line: #d4d7cd;
+    --accent: #c8722f;
+    --accent-ink: #ffffff;
+    --accent-2: #3f6e64;
+    --accent-2-ink: #ffffff;
+    --console-bg: #12161c;
+    --console-ink: #ece9e0;
+    --console-muted: #7d8a86;
+    --console-accent: #e08a4b;
+    --console-line: #262d35;
+    --shadow: 0 1px 2px rgba(27, 32, 39, 0.06), 0 8px 24px rgba(27, 32, 39, 0.06);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #12161c;
+      --surface: #1a2029;
+      --surface-2: #212932;
+      --ink: #ece9e0;
+      --ink-muted: #a3ac9f;
+      --ink-faint: #6d7871;
+      --line: #2a3138;
+      --accent: #e08a4b;
+      --accent-ink: #17130c;
+      --accent-2: #6fb3a4;
+      --accent-2-ink: #0d1a17;
+      --console-bg: #0c0f13;
+      --console-ink: #ece9e0;
+      --console-muted: #7d8a86;
+      --console-accent: #e08a4b;
+      --console-line: #1e242b;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #12161c;
+    --surface: #1a2029;
+    --surface-2: #212932;
+    --ink: #ece9e0;
+    --ink-muted: #a3ac9f;
+    --ink-faint: #6d7871;
+    --line: #2a3138;
+    --accent: #e08a4b;
+    --accent-ink: #17130c;
+    --accent-2: #6fb3a4;
+    --accent-2-ink: #0d1a17;
+    --console-bg: #0c0f13;
+    --console-ink: #ece9e0;
+    --console-muted: #7d8a86;
+    --console-accent: #e08a4b;
+    --console-line: #1e242b;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 28px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .display {
+    font-family: 'Bricolage Grotesque', 'IBM Plex Sans', sans-serif;
+    text-wrap: balance;
+  }
+
+  .mono {
+    font-family: 'IBM Plex Mono', ui-monospace, 'SF Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  a { color: inherit; }
+
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- Nav ---------- */
+
+  nav.top {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  nav.top .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .nav-mark {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 22px;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+
+  .nav-links a { text-decoration: none; }
+  .nav-links a:hover { color: var(--accent); }
+
+  @media (max-width: 560px) {
+    .nav-links { gap: 14px; }
+    .nav-links span.nav-sep { display: none; }
+  }
+
+  /* ---------- Hero ---------- */
+
+  header.hero {
+    padding: 72px 0 56px;
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+
+  .monogram {
+    flex: none;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--accent);
+  }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin: 0 0 8px;
+  }
+
+  h1.name {
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    margin: 0 0 6px;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  .role-line {
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    color: var(--ink-muted);
+    margin: 0;
+  }
+
+  .thesis {
+    max-width: 58ch;
+    font-size: 1.05rem;
+    color: var(--ink-muted);
+    margin: 22px 0 28px;
+  }
+
+  .thesis strong { color: var(--ink); font-weight: 600; }
+
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 36px;
+  }
+
+  .pill-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    font-size: 0.86rem;
+    text-decoration: none;
+    color: var(--ink);
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .pill-link:hover { border-color: var(--accent); color: var(--accent); }
+
+  .pill-link.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+
+  .pill-link.primary:hover { color: var(--accent-ink); opacity: 0.9; }
+
+  /* ---------- Console ---------- */
+
+  .console {
+    background: var(--console-bg);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    animation: rise 0.5s ease-out both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .console { animation: none; }
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .console-bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--console-line);
+    overflow: hidden;
+  }
+
+  .console-bar .dot {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--console-line);
+  }
+
+  .console-title {
+    flex: 1;
+    min-width: 0;
+    margin-left: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.74rem;
+    color: var(--console-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .console-body {
+    padding: 18px 20px 22px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--console-ink);
+  }
+
+  .console-body .line { display: block; margin-bottom: 7px; white-space: pre-wrap; }
+  .console-body .prompt { color: var(--console-accent); }
+  .console-body .out { color: var(--console-muted); }
+  .console-body .ok { color: var(--console-accent); }
+
+  .cursor {
+    display: inline-block;
+    width: 7px;
+    height: 14px;
+    background: var(--console-accent);
+    margin-left: 2px;
+    animation: blink 1s steps(1) infinite;
+    vertical-align: text-bottom;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cursor { animation: none; }
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  /* ---------- Sections ---------- */
+
+  section { padding: 52px 0; border-top: 1px solid var(--line); }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  h2.section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .section-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.74rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  #about p {
+    max-width: 68ch;
+    font-size: 1rem;
+    color: var(--ink-muted);
+  }
+
+  #about p strong { color: var(--ink); font-weight: 600; }
+
+  /* ---------- Experience timeline ---------- */
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .role {
+    position: relative;
+    padding: 0 0 34px 26px;
+    border-left: 2px solid var(--line);
+  }
+
+  .role:last-child { padding-bottom: 0; }
+
+  .role::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2px solid var(--accent);
+  }
+
+  .role-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 4px;
+  }
+
+  .role-title-group h3 {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 600;
+  }
+
+  .role-company {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .role-meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+    white-space: nowrap;
+  }
+
+  .role ul {
+    margin: 12px 0 0;
+    padding-left: 1.1em;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .role li {
+    font-size: 0.94rem;
+    color: var(--ink-muted);
+  }
+
+  .role li strong { color: var(--ink); font-weight: 600; }
+
+  /* ---------- Projects ---------- */
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .project-status {
+    align-self: flex-start;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--accent-2);
+  }
+
+  .project-card h3 { margin: 0; font-size: 1.02rem; font-weight: 600; }
+
+  .project-card p { margin: 0; font-size: 0.9rem; color: var(--ink-muted); }
+
+  .project-signal {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    margin-top: auto;
+    padding-top: 6px;
+  }
+
+  /* ---------- Skills ---------- */
+
+  .skill-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .skill-group {
+    display: flex;
+    gap: 18px;
+    align-items: baseline;
+    flex-wrap: wrap;
+  }
+
+  .skill-group-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.76rem;
+    color: var(--ink-faint);
+    width: 168px;
+    flex: none;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .chip {
+    font-size: 0.85rem;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+
+  @media (max-width: 620px) {
+    .skill-group { flex-direction: column; gap: 8px; }
+    .skill-group-label { width: auto; }
+  }
+
+  /* ---------- Education & footer ---------- */
+
+  .edu-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+
+  .edu-row h3 { margin: 0 0 4px; font-size: 1.02rem; font-weight: 600; }
+  .edu-row p { margin: 0; color: var(--ink-muted); font-size: 0.92rem; }
+  .edu-row .role-meta { align-self: baseline; }
+
+  footer.site {
+    padding: 44px 0 60px;
+    text-align: center;
+  }
+
+  footer.site p {
+    color: var(--ink-faint);
+    font-size: 0.85rem;
+    font-family: 'IBM Plex Mono', monospace;
+    margin: 6px 0 0;
+  }
+
+  footer.site .contact-row { justify-content: center; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <span class="nav-mark">AP</span>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="monogram display">AP</div>
+      <div>
+        <p class="eyebrow">Senior Software Engineer · Bengaluru, India</p>
+        <h1 class="name display">Anand Pandey</h1>
+        <p class="role-line">Frontend architecture · AI-native developer tooling</p>
+      </div>
+    </div>
+
+    <p class="thesis">
+      I build high-performance React interfaces at scale, and lately, the AI-native platforms that help
+      engineering teams write and ship code faster. <strong>8+ years</strong> across Walmart, PayPal, Paytm,
+      and Oracle-Cerner — currently researching agentic AI and the Model Context Protocol.
+    </p>
+
+    <div class="contact-row">
+      <a class="pill-link primary" href="mailto:anand.pandey.careers@gmail.com">Email me</a>
+      <a class="pill-link" href="https://github.com/anandpandey1308" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="pill-link" href="https://linkedin.com/in/anandpandey1308" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="pill-link" href="tel:+917406260108">+91 74062 60108</a>
+    </div>
+
+    <div class="console mono" aria-hidden="true">
+      <div class="console-bar">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="console-title">~/anand-pandey/build-log</span>
+      </div>
+      <div class="console-body">
+        <span class="line"><span class="prompt">$</span> deploy --pipeline jenkins</span>
+        <span class="line out">  1.3h → 30m build time <span class="ok">(-54%)</span></span>
+        <span class="line"><span class="prompt">$</span> ship codon-ai --target jira→pr</span>
+        <span class="line out">  LLM + RAG + repo indexing <span class="ok">online</span></span>
+        <span class="line"><span class="prompt">$</span> status --research</span>
+        <span class="line out">  agentic AI patterns, Model Context Protocol<span class="cursor"></span></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title display">About</h2>
+        <span class="section-tag">01</span>
+      </div>
+      <p>
+        <strong>Senior Software Engineer with 8+ years</strong> building scalable, high-performance user
+        interfaces — from a merchant transaction platform processing real payment flows at PayPal, to
+        seller-facing optimization tools at Walmart Global Tech. My core strength is frontend architecture:
+        React.js, Next.js, and TypeScript at production scale, with a track record of turning legacy systems
+        into modular platforms that ship faster.
+      </p>
+      <p>
+        Over the last year that's expanded into <strong>AI-native developer tooling</strong> — building CODON AI,
+        an internal assistant that turns Jira requirements into pull requests using LLMs, RAG, and repository
+        indexing — and researching how agentic AI patterns and the <strong>Model Context Protocol (MCP)</strong>
+        can make AI a reliable, first-class participant in everyday engineering workflows.
+      </p>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title display">Experience</h2>
+        <span class="section-tag">02</span>
+      </div>
+
+      <div class="timeline">
+
+        <article class="role">
+          <div class="role-top">
+            <div class="role-title-group">
+              <h3>Senior Software Engineer · <span class="role-company">Walmart</span></h3>
+            </div>
+            <span class="role-meta mono">06/2025 — Present · Bengaluru</span>
+          </div>
+          <ul>
+            <li>Built <strong>CODON AI</strong>, an internal assistant using LLMs, RAG, and repository indexing that turns Jira requirements into pull requests with real code-context understanding.</li>
+            <li>Shipped campaign and ROAS optimization tools that lifted seller revenue <strong>50%</strong> and team productivity <strong>25%</strong>.</li>
+            <li>Turned legacy workflows into modular, shared-design components, raising system efficiency <strong>35%</strong>.</li>
+            <li>Strengthened internal developer tooling and validation checks used across the org.</li>
+            <li>Researching agentic AI patterns and the <strong>Model Context Protocol (MCP)</strong> to future-proof internal interfaces.</li>
+          </ul>
+        </article>
+
+        <article class="role">
+          <div class="role-top">
+            <div class="role-title-group">
+              <h3>Software Engineer III · <span class="role-company">PayPal</span></h3>
+            </div>
+            <span class="role-meta mono">09/2023 — 05/2025 · Bengaluru</span>
+          </div>
+          <ul>
+            <li>Architected a high-performance <strong>React.js</strong> merchant transaction interface (Redux + React Query) — <strong>30%</strong> more engagement, <strong>45%</strong> faster transaction processing.</li>
+            <li>Built fully responsive layouts with Flexbox/CSS Grid, hitting <strong>99%</strong> mobile compatibility and cutting layout bugs <strong>40%</strong>.</li>
+            <li>Led the Progressive Onboarding migration off legacy systems with code-splitting, cutting initial load time <strong>40%</strong>.</li>
+            <li>Wrote custom error-boundary middleware and interceptors, cutting system-wide error rates <strong>60%</strong>.</li>
+            <li>Rebuilt the Jenkins pipeline — deploys dropped from <strong>1.3 hours to 30 minutes</strong>.</li>
+            <li>Piloted a component inner-sourcing program that accelerated team adoption <strong>45%</strong>.</li>
+          </ul>
+        </article>
+
+        <article class="role">
+          <div class="role-top">
+            <div class="role-title-group">
+              <h3>Senior Software Engineer · <span class="role-company">Paytm</span></h3>
+            </div>
+            <span class="role-meta mono">05/2022 — 09/2023 · Bengaluru</span>
+          </div>
+          <ul>
+            <li>Partnered with design and backend teams on UI/UX work that lifted user satisfaction <strong>20%</strong> and app performance <strong>15%</strong>.</li>
+            <li>Cut page load times <strong>40%</strong> through targeted performance passes and testing.</li>
+            <li>Built <strong>Nagad</strong>, a responsive React + Redux web app, end to end with UX and backend teams.</li>
+            <li>Ran code reviews and mentoring sessions that raised team code quality and proficiency <strong>20%</strong>.</li>
+          </ul>
+        </article>
+
+        <article class="role">
+          <div class="role-top">
+            <div class="role-title-group">
+              <h3>Front End Developer (SD-2) · <span class="role-company">Curl Analytics</span></h3>
+            </div>
+            <span class="role-meta mono">07/2021 — 05/2022 · Bengaluru</span>
+          </div>
+          <ul>
+            <li>Built an ML-powered Intelligent Data Extraction platform — <strong>40%</strong> faster extraction, <strong>60%</strong> less manual processing time.</li>
+            <li>Designed the platform's UI, lifting user engagement <strong>35%</strong> and cutting user error rates <strong>25%</strong>.</li>
+            <li>Built dynamic forms with client-side validation and third-party API integrations, cutting input errors <strong>25%</strong>.</li>
+          </ul>
+        </article>
+
+        <article class="role">
+          <div class="role-top">
+            <div class="role-title-group">
+              <h3>Developer (SD-1) · <span class="role-company">Oracle-Cerner</span></h3>
+            </div>
+            <span class="role-meta mono">07/2019 — 07/2021 · Bengaluru</span>
+          </div>
+          <ul>
+            <li>Extended the internal DEP Tool — <strong>35%</strong> more user productivity, <strong>20%</strong> fewer system errors.</li>
+            <li>Built a Birthday &amp; Anniversary Reminder app end to end, lifting employee engagement <strong>70%</strong> and saving <strong>15 hours/month</strong> of manual work.</li>
+          </ul>
+        </article>
+
+        <article class="role">
+          <div class="role-top">
+            <div class="role-title-group">
+              <h3>Project Engineer · <span class="role-company">Evertz Microsystems</span></h3>
+            </div>
+            <span class="role-meta mono">07/2018 — 07/2019 · Bengaluru</span>
+          </div>
+          <ul>
+            <li>Wrote deployment scripts that cut manual deployment time from <strong>50 minutes to 4</strong>.</li>
+            <li>Streamlined cross-team deployment processes, cutting update downtime <strong>30%</strong>.</li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title display">Open-source projects</h2>
+        <span class="section-tag">03</span>
+      </div>
+      <div class="project-grid">
+
+        <div class="project-card">
+          <span class="project-status">In progress</span>
+          <h3>MCP server toolkit</h3>
+          <p>A curated collection of production-quality MCP servers for tools that don't have official ones yet — real auth, error handling, and tests.</p>
+          <span class="project-signal mono">signal: ecosystem contribution</span>
+        </div>
+
+        <div class="project-card">
+          <span class="project-status">In progress</span>
+          <h3>Agentic orchestration library</h3>
+          <p>A lightweight, opinionated library for multi-agent coordination — built-in memory and tool-calling patterns, scoped to a specific problem.</p>
+          <span class="project-signal mono">signal: technical depth</span>
+        </div>
+
+        <div class="project-card">
+          <span class="project-status">In progress</span>
+          <h3>AI-powered dev tool</h3>
+          <p>A focused, installable tool — leading candidates are a CLI that validates MCP servers before deployment, or an AI-assisted PR review bot.</p>
+          <span class="project-signal mono">signal: practical utility</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title display">Skills</h2>
+        <span class="section-tag">04</span>
+      </div>
+      <div class="skill-groups">
+        <div class="skill-group">
+          <span class="skill-group-label">Frontend</span>
+          <div class="chip-row">
+            <span class="chip">React.js</span><span class="chip">Next.js</span><span class="chip">TypeScript</span>
+            <span class="chip">Redux</span><span class="chip">HTML5</span><span class="chip">CSS3</span>
+            <span class="chip">Tailwind CSS</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <span class="skill-group-label">Backend &amp; APIs</span>
+          <div class="chip-row">
+            <span class="chip">Node.js</span><span class="chip">RESTful APIs</span><span class="chip">GraphQL</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <span class="skill-group-label">AI &amp; Agentic Systems</span>
+          <div class="chip-row">
+            <span class="chip">LLMs</span><span class="chip">RAG</span>
+            <span class="chip">Model Context Protocol</span><span class="chip">Agentic AI patterns</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <span class="skill-group-label">Languages</span>
+          <div class="chip-row">
+            <span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Python</span><span class="chip">Java</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <span class="skill-group-label">Tooling</span>
+          <div class="chip-row">
+            <span class="chip">Git</span><span class="chip">Jenkins</span><span class="chip">Jira</span><span class="chip">Postman</span><span class="chip">VS Code</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title display">Education</h2>
+        <span class="section-tag">05</span>
+      </div>
+      <div class="edu-row">
+        <div>
+          <h3>Bachelor of Science, Computer Science</h3>
+          <p>MVJ College of Engineering, Bangalore</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="contact-row">
+      <a class="pill-link primary" href="mailto:anand.pandey.careers@gmail.com">Email me</a>
+      <a class="pill-link" href="https://github.com/anandpandey1308" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="pill-link" href="https://linkedin.com/in/anandpandey1308" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <p class="mono">Bengaluru, India · Built with plain HTML/CSS, deployed on GitHub Pages</p>
+  </div>
+</footer>
+
+</body>
+</html>
