@@ -7,68 +7,51 @@
 <meta name="description" content="Anand Pandey — Senior Software Engineer building AI-native developer tooling and high-performance frontend systems. Walmart, PayPal, Paytm.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #edeeea;
+    --paper: #f4f6fa;
     --surface: #ffffff;
-    --surface-2: #e2e4dd;
-    --ink: #1b2027;
-    --ink-muted: #565f5a;
-    --ink-faint: #8a9188;
-    --line: #d4d7cd;
-    --accent: #c8722f;
+    --ink: #0b1f3a;
+    --ink-muted: #445570;
+    --ink-faint: #7c8aa3;
+    --line: #c7d0de;
+    --line-strong: #9aa8c2;
+    --accent: #1c4fd6;
     --accent-ink: #ffffff;
-    --accent-2: #3f6e64;
-    --accent-2-ink: #ffffff;
-    --console-bg: #12161c;
-    --console-ink: #ece9e0;
-    --console-muted: #7d8a86;
-    --console-accent: #e08a4b;
-    --console-line: #262d35;
-    --shadow: 0 1px 2px rgba(27, 32, 39, 0.06), 0 8px 24px rgba(27, 32, 39, 0.06);
+    --ok: #17825a;
+    --grid-line: rgba(28, 79, 214, 0.07);
+    --shadow: none;
   }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --paper: #12161c;
-      --surface: #1a2029;
-      --surface-2: #212932;
-      --ink: #ece9e0;
-      --ink-muted: #a3ac9f;
-      --ink-faint: #6d7871;
-      --line: #2a3138;
-      --accent: #e08a4b;
-      --accent-ink: #17130c;
-      --accent-2: #6fb3a4;
-      --accent-2-ink: #0d1a17;
-      --console-bg: #0c0f13;
-      --console-ink: #ece9e0;
-      --console-muted: #7d8a86;
-      --console-accent: #e08a4b;
-      --console-line: #1e242b;
-      --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 28px rgba(0, 0, 0, 0.35);
+      --paper: #0a1730;
+      --surface: #0f1f3d;
+      --ink: #e9f0ff;
+      --ink-muted: #a6b6d6;
+      --ink-faint: #6b7ea3;
+      --line: rgba(233, 240, 255, 0.18);
+      --line-strong: rgba(233, 240, 255, 0.32);
+      --accent: #6fa8ff;
+      --accent-ink: #06152e;
+      --ok: #4fd8a0;
+      --grid-line: rgba(233, 240, 255, 0.05);
     }
   }
 
   :root[data-theme="dark"] {
-    --paper: #12161c;
-    --surface: #1a2029;
-    --surface-2: #212932;
-    --ink: #ece9e0;
-    --ink-muted: #a3ac9f;
-    --ink-faint: #6d7871;
-    --line: #2a3138;
-    --accent: #e08a4b;
-    --accent-ink: #17130c;
-    --accent-2: #6fb3a4;
-    --accent-2-ink: #0d1a17;
-    --console-bg: #0c0f13;
-    --console-ink: #ece9e0;
-    --console-muted: #7d8a86;
-    --console-accent: #e08a4b;
-    --console-line: #1e242b;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 28px rgba(0, 0, 0, 0.35);
+    --paper: #0a1730;
+    --surface: #0f1f3d;
+    --ink: #e9f0ff;
+    --ink-muted: #a6b6d6;
+    --ink-faint: #6b7ea3;
+    --line: rgba(233, 240, 255, 0.18);
+    --line-strong: rgba(233, 240, 255, 0.32);
+    --accent: #6fa8ff;
+    --accent-ink: #06152e;
+    --ok: #4fd8a0;
+    --grid-line: rgba(233, 240, 255, 0.05);
   }
 
   * { box-sizing: border-box; }
@@ -77,288 +60,283 @@
 
   body {
     margin: 0;
-    background: var(--paper);
+    background:
+      repeating-linear-gradient(0deg, var(--grid-line) 0 1px, transparent 1px 32px),
+      repeating-linear-gradient(90deg, var(--grid-line) 0 1px, transparent 1px 32px),
+      var(--paper);
     color: var(--ink);
-    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Source Serif 4', Georgia, serif;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
 
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
   .display {
-    font-family: 'Bricolage Grotesque', 'IBM Plex Sans', sans-serif;
+    font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
     text-wrap: balance;
   }
 
   .mono {
-    font-family: 'IBM Plex Mono', ui-monospace, 'SF Mono', monospace;
+    font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
     font-variant-numeric: tabular-nums;
   }
 
-  a { color: inherit; }
-
-  .wrap {
-    max-width: 880px;
-    margin: 0 auto;
-    padding: 0 28px;
+  .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
   }
 
-  /* ---------- Nav ---------- */
+  /* ---------- Shell: sidebar + content ---------- */
 
-  nav.top {
+  .shell {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    max-width: 1180px;
+    margin: 0 auto;
+    min-height: 100vh;
+  }
+
+  @media (max-width: 880px) {
+    .shell { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- Sidebar / title block ---------- */
+
+  aside.sidebar {
     position: sticky;
     top: 0;
-    z-index: 10;
-    background: color-mix(in srgb, var(--paper) 88%, transparent);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
+    align-self: start;
+    height: 100vh;
+    overflow-y: auto;
+    border-right: 1px solid var(--line);
+    padding: 36px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
   }
 
-  nav.top .wrap {
+  @media (max-width: 880px) {
+    aside.sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line); }
+  }
+
+  .mark {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding-top: 16px;
-    padding-bottom: 16px;
+    gap: 10px;
   }
 
-  .nav-mark {
-    font-family: 'Bricolage Grotesque', sans-serif;
-    font-weight: 700;
-    font-size: 1.05rem;
-    letter-spacing: -0.01em;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 22px;
-    font-size: 0.88rem;
-    color: var(--ink-muted);
-  }
-
-  .nav-links a { text-decoration: none; }
-  .nav-links a:hover { color: var(--accent); }
-
-  @media (max-width: 560px) {
-    .nav-links { gap: 14px; }
-    .nav-links span.nav-sep { display: none; }
-  }
-
-  /* ---------- Hero ---------- */
-
-  header.hero {
-    padding: 72px 0 56px;
-  }
-
-  .hero-top {
-    display: flex;
-    align-items: flex-start;
-    gap: 24px;
-    margin-bottom: 28px;
-  }
-
-  .monogram {
-    flex: none;
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
+  .mark-badge {
+    width: 34px;
+    height: 34px;
     border: 2px solid var(--accent);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Bricolage Grotesque', sans-serif;
+    font-family: 'JetBrains Mono', monospace;
     font-weight: 700;
-    font-size: 1.1rem;
-    color: var(--accent);
-  }
-
-  .eyebrow {
-    font-family: 'IBM Plex Mono', monospace;
     font-size: 0.78rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     color: var(--accent);
-    font-weight: 600;
-    margin: 0 0 8px;
+    flex: none;
   }
 
-  h1.name {
-    font-size: clamp(2.2rem, 5vw, 3.2rem);
-    font-weight: 700;
-    margin: 0 0 6px;
-    letter-spacing: -0.02em;
-    line-height: 1.05;
+  .mark-text { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--ink-faint); letter-spacing: 0.06em; }
+
+  .id-block h1 {
+    font-size: clamp(2.1rem, 5vw, 2.6rem);
+    line-height: 0.94;
+    margin: 0 0 10px;
   }
 
-  .role-line {
-    font-size: clamp(1.05rem, 2vw, 1.25rem);
+  .id-block .role {
+    font-family: 'Source Serif 4', serif;
+    font-style: italic;
+    font-size: 1rem;
     color: var(--ink-muted);
     margin: 0;
   }
 
-  .thesis {
-    max-width: 58ch;
-    font-size: 1.05rem;
-    color: var(--ink-muted);
-    margin: 22px 0 28px;
+  /* Title-block spec table, drafting-style */
+  .title-block {
+    border: 1px solid var(--line-strong);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
 
-  .thesis strong { color: var(--ink); font-weight: 600; }
+  .title-block .cell {
+    padding: 8px 10px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
 
-  .contact-row {
+  .title-block .cell:nth-child(2n) { border-right: none; }
+  .title-block .cell:nth-last-child(-n+2) { border-bottom: none; }
+
+  .title-block .cell .label { display: block; margin-bottom: 3px; }
+  .title-block .cell .val { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; }
+
+  nav.side-nav {
     display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 36px;
+    flex-direction: column;
+    gap: 2px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.86rem;
   }
 
-  .pill-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 14px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    font-size: 0.86rem;
+  nav.side-nav a {
+    text-decoration: none;
+    color: var(--ink-muted);
+    padding: 7px 0;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  nav.side-nav a:hover { color: var(--accent); }
+  nav.side-nav a .n { color: var(--ink-faint); }
+
+  .contact-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+  }
+
+  .btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
     text-decoration: none;
     color: var(--ink);
-    transition: border-color 0.15s ease, color 0.15s ease;
+    border: 1.5px solid var(--line-strong);
+    padding: 9px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
   }
 
-  .pill-link:hover { border-color: var(--accent); color: var(--accent); }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
 
-  .pill-link.primary {
+  .btn.primary {
     background: var(--accent);
     border-color: var(--accent);
     color: var(--accent-ink);
-    font-weight: 600;
+    font-weight: 700;
   }
 
-  .pill-link.primary:hover { color: var(--accent-ink); opacity: 0.9; }
+  .btn.primary:hover { opacity: 0.88; color: var(--accent-ink); }
 
-  /* ---------- Console ---------- */
+  /* ---------- Main content ---------- */
 
+  main.content { padding: 36px 40px 80px; min-width: 0; }
+
+  @media (max-width: 880px) { main.content { padding: 32px 24px 64px; } }
+
+  .intro {
+    max-width: 62ch;
+    font-size: 1.12rem;
+    margin: 0 0 28px;
+  }
+
+  .intro strong { color: var(--ink); font-weight: 700; }
+
+  /* Console block, drafting note */
   .console {
-    background: var(--console-bg);
-    border-radius: 14px;
-    box-shadow: var(--shadow);
-    overflow: hidden;
-    animation: rise 0.5s ease-out both;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    position: relative;
+    margin-bottom: 56px;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .console { animation: none; }
-  }
-
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  .console::before, .console::after,
+  .console .tick-br::before, .console .tick-br::after { content: ""; position: absolute; width: 10px; height: 10px; border-color: var(--accent); }
+  .console::before { top: -1px; left: -1px; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); }
+  .console::after { top: -1px; right: -1px; border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); }
 
   .console-bar {
     display: flex;
     align-items: center;
-    gap: 7px;
-    padding: 10px 14px;
-    border-bottom: 1px solid var(--console-line);
-    overflow: hidden;
+    justify-content: space-between;
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--line);
   }
 
-  .console-bar .dot {
-    flex: none;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--console-line);
-  }
-
-  .console-title {
-    flex: 1;
-    min-width: 0;
-    margin-left: 8px;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.74rem;
-    color: var(--console-muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+  .console-bar .label { color: var(--ink-faint); }
 
   .console-body {
-    padding: 18px 20px 22px;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.85rem;
-    color: var(--console-ink);
+    padding: 16px 18px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.86rem;
   }
 
   .console-body .line { display: block; margin-bottom: 7px; white-space: pre-wrap; }
-  .console-body .prompt { color: var(--console-accent); }
-  .console-body .out { color: var(--console-muted); }
-  .console-body .ok { color: var(--console-accent); }
+  .console-body .prompt { color: var(--accent); }
+  .console-body .out { color: var(--ink-muted); }
+  .console-body .ok { color: var(--ok); }
 
   .cursor {
     display: inline-block;
     width: 7px;
-    height: 14px;
-    background: var(--console-accent);
+    height: 13px;
+    background: var(--accent);
     margin-left: 2px;
     animation: blink 1s steps(1) infinite;
     vertical-align: text-bottom;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .cursor { animation: none; }
+  @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ---------- Sheets (sections) ---------- */
+
+  section.sheet {
+    padding: 44px 0;
+    border-top: 1px solid var(--line);
   }
 
-  @keyframes blink {
-    50% { opacity: 0; }
-  }
+  section.sheet:first-of-type { border-top: none; }
 
-  /* ---------- Sections ---------- */
-
-  section { padding: 52px 0; border-top: 1px solid var(--line); }
-
-  .section-head {
+  .sheet-head {
     display: flex;
     align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 28px;
+    gap: 14px;
+    margin-bottom: 24px;
   }
 
-  h2.section-title {
-    font-size: 1.5rem;
+  .sheet-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 2px 7px;
+  }
+
+  h2.sheet-title {
+    font-family: 'Big Shoulders Display', sans-serif;
     font-weight: 700;
-    margin: 0;
-    letter-spacing: -0.01em;
-  }
-
-  .section-tag {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.74rem;
-    color: var(--ink-faint);
-    letter-spacing: 0.04em;
     text-transform: uppercase;
+    letter-spacing: 0.02em;
+    font-size: 1.7rem;
+    margin: 0;
   }
 
-  #about p {
-    max-width: 68ch;
-    font-size: 1rem;
-    color: var(--ink-muted);
-  }
-
+  #about p { max-width: 66ch; margin: 0 0 16px; }
   #about p strong { color: var(--ink); font-weight: 600; }
 
-  /* ---------- Experience timeline ---------- */
-
-  .timeline {
-    display: flex;
-    flex-direction: column;
-  }
-
+  /* Experience */
   .role {
     position: relative;
-    padding: 0 0 34px 26px;
+    padding: 0 0 30px 24px;
     border-left: 2px solid var(--line);
   }
 
@@ -367,13 +345,11 @@
   .role::before {
     content: "";
     position: absolute;
-    left: -6px;
-    top: 4px;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--paper);
-    border: 2px solid var(--accent);
+    left: -5px;
+    top: 5px;
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
   }
 
   .role-top {
@@ -381,57 +357,49 @@
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 8px 16px;
-    margin-bottom: 4px;
+    gap: 6px 16px;
+    margin-bottom: 6px;
   }
 
   .role-title-group h3 {
+    font-family: 'Source Serif 4', serif;
     margin: 0;
-    font-size: 1.08rem;
+    font-size: 1.12rem;
     font-weight: 600;
   }
 
-  .role-company {
-    color: var(--accent);
-    font-weight: 600;
-  }
+  .role-company { color: var(--accent); font-style: italic; }
 
   .role-meta {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.78rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.76rem;
     color: var(--ink-faint);
     white-space: nowrap;
   }
 
   .role ul {
-    margin: 12px 0 0;
+    margin: 10px 0 0;
     padding-left: 1.1em;
     display: flex;
     flex-direction: column;
     gap: 6px;
   }
 
-  .role li {
-    font-size: 0.94rem;
-    color: var(--ink-muted);
-  }
-
+  .role li { font-size: 0.97rem; color: var(--ink-muted); }
   .role li strong { color: var(--ink); font-weight: 600; }
 
-  /* ---------- Projects ---------- */
-
+  /* Projects */
   .project-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
   }
 
   .project-card {
     background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 20px 22px;
-    box-shadow: var(--shadow);
+    padding: 20px;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -439,146 +407,100 @@
 
   .project-status {
     align-self: flex-start;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: var(--surface-2);
-    color: var(--accent-2);
+    padding: 3px 8px;
+    border: 1px solid var(--ok);
+    color: var(--ok);
   }
 
-  .project-card h3 { margin: 0; font-size: 1.02rem; font-weight: 600; }
-
+  .project-card h3 { margin: 0; font-family: 'Source Serif 4', serif; font-size: 1.05rem; font-weight: 600; }
   .project-card p { margin: 0; font-size: 0.9rem; color: var(--ink-muted); }
+  .project-signal { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--ink-faint); margin-top: auto; padding-top: 4px; }
 
-  .project-signal {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.72rem;
-    color: var(--ink-faint);
-    margin-top: auto;
-    padding-top: 6px;
-  }
+  /* Skills */
+  .skill-groups { display: flex; flex-direction: column; gap: 16px; }
 
-  /* ---------- Skills ---------- */
+  .skill-group { display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: baseline; }
 
-  .skill-groups {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-  }
+  @media (max-width: 560px) { .skill-group { grid-template-columns: 1fr; gap: 6px; } }
 
-  .skill-group {
-    display: flex;
-    gap: 18px;
-    align-items: baseline;
-    flex-wrap: wrap;
-  }
-
-  .skill-group-label {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.76rem;
-    color: var(--ink-faint);
-    width: 168px;
-    flex: none;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-  }
-
-  .chip-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    flex: 1;
-  }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
 
   .chip {
-    font-size: 0.85rem;
-    padding: 5px 12px;
-    border-radius: 999px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    color: var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    border: 1px solid var(--line-strong);
+    color: var(--ink-muted);
   }
 
-  @media (max-width: 620px) {
-    .skill-group { flex-direction: column; gap: 8px; }
-    .skill-group-label { width: auto; }
-  }
-
-  /* ---------- Education & footer ---------- */
-
-  .edu-row {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px 16px;
-  }
-
-  .edu-row h3 { margin: 0 0 4px; font-size: 1.02rem; font-weight: 600; }
-  .edu-row p { margin: 0; color: var(--ink-muted); font-size: 0.92rem; }
-  .edu-row .role-meta { align-self: baseline; }
+  /* Education */
+  .edu-row h3 { font-family: 'Source Serif 4', serif; margin: 0 0 4px; font-size: 1.08rem; font-weight: 600; }
+  .edu-row p { margin: 0; color: var(--ink-muted); font-size: 0.95rem; }
 
   footer.site {
-    padding: 44px 0 60px;
-    text-align: center;
-  }
-
-  footer.site p {
+    border-top: 1px solid var(--line);
+    padding: 24px 0 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.76rem;
     color: var(--ink-faint);
-    font-size: 0.85rem;
-    font-family: 'IBM Plex Mono', monospace;
-    margin: 6px 0 0;
   }
-
-  footer.site .contact-row { justify-content: center; margin-bottom: 4px; }
 </style>
 </head>
 <body>
 
-<nav class="top">
-  <div class="wrap">
-    <span class="nav-mark">AP</span>
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#education">Education</a>
-    </div>
-  </div>
-</nav>
+<div class="shell">
 
-<header class="hero">
-  <div class="wrap">
-    <div class="hero-top">
-      <div class="monogram display">AP</div>
-      <div>
-        <p class="eyebrow">Senior Software Engineer · Bengaluru, India</p>
-        <h1 class="name display">Anand Pandey</h1>
-        <p class="role-line">Frontend architecture · AI-native developer tooling</p>
-      </div>
+  <aside class="sidebar">
+    <div class="mark">
+      <div class="mark-badge">AP</div>
+      <div class="mark-text">PORTFOLIO&nbsp;/&nbsp;2026</div>
     </div>
 
-    <p class="thesis">
-      I build high-performance React interfaces at scale, and lately, the AI-native platforms that help
-      engineering teams write and ship code faster. <strong>8+ years</strong> across Walmart, PayPal, Paytm,
-      and Oracle-Cerner — currently researching agentic AI and the Model Context Protocol.
+    <div class="id-block">
+      <h1 class="display">Anand<br>Pandey</h1>
+      <p class="role">Frontend architecture, AI-native tooling</p>
+    </div>
+
+    <div class="title-block mono">
+      <div class="cell"><span class="label">Based</span><span class="val">Bengaluru, IN</span></div>
+      <div class="cell"><span class="label">Exp.</span><span class="val">8+ years</span></div>
+      <div class="cell"><span class="label">Rev.</span><span class="val">2026.09</span></div>
+      <div class="cell"><span class="label">Sheet</span><span class="val">1 of 1</span></div>
+    </div>
+
+    <nav class="side-nav">
+      <a href="#about"><span>About</span><span class="n">01</span></a>
+      <a href="#experience"><span>Experience</span><span class="n">02</span></a>
+      <a href="#projects"><span>Projects</span><span class="n">03</span></a>
+      <a href="#skills"><span>Skills</span><span class="n">04</span></a>
+      <a href="#education"><span>Education</span><span class="n">05</span></a>
+    </nav>
+
+    <div class="contact-block">
+      <a class="btn primary" href="mailto:anand.pandey.careers@gmail.com"><span>Email</span><span>↗</span></a>
+      <a class="btn" href="https://github.com/anandpandey1308" target="_blank" rel="noopener"><span>GitHub</span><span>↗</span></a>
+      <a class="btn" href="https://linkedin.com/in/anandpandey1308" target="_blank" rel="noopener"><span>LinkedIn</span><span>↗</span></a>
+      <a class="btn" href="tel:+917406260108"><span>+91 74062 60108</span><span></span></a>
+    </div>
+  </aside>
+
+  <main class="content">
+
+    <p class="intro">
+      I build high-performance React interfaces at scale, and lately, the <strong>AI-native platforms</strong>
+      that help engineering teams write and ship code faster — across Walmart, PayPal, Paytm, and Oracle-Cerner.
+      Currently researching agentic AI and the Model Context Protocol.
     </p>
 
-    <div class="contact-row">
-      <a class="pill-link primary" href="mailto:anand.pandey.careers@gmail.com">Email me</a>
-      <a class="pill-link" href="https://github.com/anandpandey1308" target="_blank" rel="noopener">GitHub ↗</a>
-      <a class="pill-link" href="https://linkedin.com/in/anandpandey1308" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="pill-link" href="tel:+917406260108">+91 74062 60108</a>
-    </div>
-
-    <div class="console mono" aria-hidden="true">
+    <div class="console">
       <div class="console-bar">
-        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-        <span class="console-title">~/anand-pandey/build-log</span>
+        <span class="label">~/anand-pandey/build-log</span>
+        <span class="label">main</span>
       </div>
       <div class="console-body">
         <span class="line"><span class="prompt">$</span> deploy --pipeline jenkins</span>
@@ -589,16 +511,11 @@
         <span class="line out">  agentic AI patterns, Model Context Protocol<span class="cursor"></span></span>
       </div>
     </div>
-  </div>
-</header>
 
-<main>
-
-  <section id="about">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 class="section-title display">About</h2>
-        <span class="section-tag">01</span>
+    <section class="sheet" id="about">
+      <div class="sheet-head">
+        <span class="sheet-num">01</span>
+        <h2 class="sheet-title">About</h2>
       </div>
       <p>
         <strong>Senior Software Engineer with 8+ years</strong> building scalable, high-performance user
@@ -613,152 +530,126 @@
         indexing — and researching how agentic AI patterns and the <strong>Model Context Protocol (MCP)</strong>
         can make AI a reliable, first-class participant in everyday engineering workflows.
       </p>
-    </div>
-  </section>
+    </section>
 
-  <section id="experience">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 class="section-title display">Experience</h2>
-        <span class="section-tag">02</span>
+    <section class="sheet" id="experience">
+      <div class="sheet-head">
+        <span class="sheet-num">02</span>
+        <h2 class="sheet-title">Experience</h2>
       </div>
 
-      <div class="timeline">
+      <article class="role">
+        <div class="role-top">
+          <div class="role-title-group"><h3>Senior Software Engineer · <span class="role-company">Walmart</span></h3></div>
+          <span class="role-meta mono">06/2025 — Present · Bengaluru</span>
+        </div>
+        <ul>
+          <li>Built <strong>CODON AI</strong>, an internal assistant using LLMs, RAG, and repository indexing that turns Jira requirements into pull requests with real code-context understanding.</li>
+          <li>Shipped campaign and ROAS optimization tools that lifted seller revenue <strong>50%</strong> and team productivity <strong>25%</strong>.</li>
+          <li>Turned legacy workflows into modular, shared-design components, raising system efficiency <strong>35%</strong>.</li>
+          <li>Strengthened internal developer tooling and validation checks used across the org.</li>
+          <li>Researching agentic AI patterns and the <strong>Model Context Protocol (MCP)</strong> to future-proof internal interfaces.</li>
+        </ul>
+      </article>
 
-        <article class="role">
-          <div class="role-top">
-            <div class="role-title-group">
-              <h3>Senior Software Engineer · <span class="role-company">Walmart</span></h3>
-            </div>
-            <span class="role-meta mono">06/2025 — Present · Bengaluru</span>
-          </div>
-          <ul>
-            <li>Built <strong>CODON AI</strong>, an internal assistant using LLMs, RAG, and repository indexing that turns Jira requirements into pull requests with real code-context understanding.</li>
-            <li>Shipped campaign and ROAS optimization tools that lifted seller revenue <strong>50%</strong> and team productivity <strong>25%</strong>.</li>
-            <li>Turned legacy workflows into modular, shared-design components, raising system efficiency <strong>35%</strong>.</li>
-            <li>Strengthened internal developer tooling and validation checks used across the org.</li>
-            <li>Researching agentic AI patterns and the <strong>Model Context Protocol (MCP)</strong> to future-proof internal interfaces.</li>
-          </ul>
-        </article>
+      <article class="role">
+        <div class="role-top">
+          <div class="role-title-group"><h3>Software Engineer III · <span class="role-company">PayPal</span></h3></div>
+          <span class="role-meta mono">09/2023 — 05/2025 · Bengaluru</span>
+        </div>
+        <ul>
+          <li>Architected a high-performance <strong>React.js</strong> merchant transaction interface (Redux + React Query) — <strong>30%</strong> more engagement, <strong>45%</strong> faster transaction processing.</li>
+          <li>Built fully responsive layouts with Flexbox/CSS Grid, hitting <strong>99%</strong> mobile compatibility and cutting layout bugs <strong>40%</strong>.</li>
+          <li>Led the Progressive Onboarding migration off legacy systems with code-splitting, cutting initial load time <strong>40%</strong>.</li>
+          <li>Wrote custom error-boundary middleware and interceptors, cutting system-wide error rates <strong>60%</strong>.</li>
+          <li>Rebuilt the Jenkins pipeline — deploys dropped from <strong>1.3 hours to 30 minutes</strong>.</li>
+          <li>Piloted a component inner-sourcing program that accelerated team adoption <strong>45%</strong>.</li>
+        </ul>
+      </article>
 
-        <article class="role">
-          <div class="role-top">
-            <div class="role-title-group">
-              <h3>Software Engineer III · <span class="role-company">PayPal</span></h3>
-            </div>
-            <span class="role-meta mono">09/2023 — 05/2025 · Bengaluru</span>
-          </div>
-          <ul>
-            <li>Architected a high-performance <strong>React.js</strong> merchant transaction interface (Redux + React Query) — <strong>30%</strong> more engagement, <strong>45%</strong> faster transaction processing.</li>
-            <li>Built fully responsive layouts with Flexbox/CSS Grid, hitting <strong>99%</strong> mobile compatibility and cutting layout bugs <strong>40%</strong>.</li>
-            <li>Led the Progressive Onboarding migration off legacy systems with code-splitting, cutting initial load time <strong>40%</strong>.</li>
-            <li>Wrote custom error-boundary middleware and interceptors, cutting system-wide error rates <strong>60%</strong>.</li>
-            <li>Rebuilt the Jenkins pipeline — deploys dropped from <strong>1.3 hours to 30 minutes</strong>.</li>
-            <li>Piloted a component inner-sourcing program that accelerated team adoption <strong>45%</strong>.</li>
-          </ul>
-        </article>
+      <article class="role">
+        <div class="role-top">
+          <div class="role-title-group"><h3>Senior Software Engineer · <span class="role-company">Paytm</span></h3></div>
+          <span class="role-meta mono">05/2022 — 09/2023 · Bengaluru</span>
+        </div>
+        <ul>
+          <li>Partnered with design and backend teams on UI/UX work that lifted user satisfaction <strong>20%</strong> and app performance <strong>15%</strong>.</li>
+          <li>Cut page load times <strong>40%</strong> through targeted performance passes and testing.</li>
+          <li>Built <strong>Nagad</strong>, a responsive React + Redux web app, end to end with UX and backend teams.</li>
+          <li>Ran code reviews and mentoring sessions that raised team code quality and proficiency <strong>20%</strong>.</li>
+        </ul>
+      </article>
 
-        <article class="role">
-          <div class="role-top">
-            <div class="role-title-group">
-              <h3>Senior Software Engineer · <span class="role-company">Paytm</span></h3>
-            </div>
-            <span class="role-meta mono">05/2022 — 09/2023 · Bengaluru</span>
-          </div>
-          <ul>
-            <li>Partnered with design and backend teams on UI/UX work that lifted user satisfaction <strong>20%</strong> and app performance <strong>15%</strong>.</li>
-            <li>Cut page load times <strong>40%</strong> through targeted performance passes and testing.</li>
-            <li>Built <strong>Nagad</strong>, a responsive React + Redux web app, end to end with UX and backend teams.</li>
-            <li>Ran code reviews and mentoring sessions that raised team code quality and proficiency <strong>20%</strong>.</li>
-          </ul>
-        </article>
+      <article class="role">
+        <div class="role-top">
+          <div class="role-title-group"><h3>Front End Developer (SD-2) · <span class="role-company">Curl Analytics</span></h3></div>
+          <span class="role-meta mono">07/2021 — 05/2022 · Bengaluru</span>
+        </div>
+        <ul>
+          <li>Built an ML-powered Intelligent Data Extraction platform — <strong>40%</strong> faster extraction, <strong>60%</strong> less manual processing time.</li>
+          <li>Designed the platform's UI, lifting user engagement <strong>35%</strong> and cutting user error rates <strong>25%</strong>.</li>
+          <li>Built dynamic forms with client-side validation and third-party API integrations, cutting input errors <strong>25%</strong>.</li>
+        </ul>
+      </article>
 
-        <article class="role">
-          <div class="role-top">
-            <div class="role-title-group">
-              <h3>Front End Developer (SD-2) · <span class="role-company">Curl Analytics</span></h3>
-            </div>
-            <span class="role-meta mono">07/2021 — 05/2022 · Bengaluru</span>
-          </div>
-          <ul>
-            <li>Built an ML-powered Intelligent Data Extraction platform — <strong>40%</strong> faster extraction, <strong>60%</strong> less manual processing time.</li>
-            <li>Designed the platform's UI, lifting user engagement <strong>35%</strong> and cutting user error rates <strong>25%</strong>.</li>
-            <li>Built dynamic forms with client-side validation and third-party API integrations, cutting input errors <strong>25%</strong>.</li>
-          </ul>
-        </article>
+      <article class="role">
+        <div class="role-top">
+          <div class="role-title-group"><h3>Developer (SD-1) · <span class="role-company">Oracle-Cerner</span></h3></div>
+          <span class="role-meta mono">07/2019 — 07/2021 · Bengaluru</span>
+        </div>
+        <ul>
+          <li>Extended the internal DEP Tool — <strong>35%</strong> more user productivity, <strong>20%</strong> fewer system errors.</li>
+          <li>Built a Birthday &amp; Anniversary Reminder app end to end, lifting employee engagement <strong>70%</strong> and saving <strong>15 hours/month</strong> of manual work.</li>
+        </ul>
+      </article>
 
-        <article class="role">
-          <div class="role-top">
-            <div class="role-title-group">
-              <h3>Developer (SD-1) · <span class="role-company">Oracle-Cerner</span></h3>
-            </div>
-            <span class="role-meta mono">07/2019 — 07/2021 · Bengaluru</span>
-          </div>
-          <ul>
-            <li>Extended the internal DEP Tool — <strong>35%</strong> more user productivity, <strong>20%</strong> fewer system errors.</li>
-            <li>Built a Birthday &amp; Anniversary Reminder app end to end, lifting employee engagement <strong>70%</strong> and saving <strong>15 hours/month</strong> of manual work.</li>
-          </ul>
-        </article>
+      <article class="role">
+        <div class="role-top">
+          <div class="role-title-group"><h3>Project Engineer · <span class="role-company">Evertz Microsystems</span></h3></div>
+          <span class="role-meta mono">07/2018 — 07/2019 · Bengaluru</span>
+        </div>
+        <ul>
+          <li>Wrote deployment scripts that cut manual deployment time from <strong>50 minutes to 4</strong>.</li>
+          <li>Streamlined cross-team deployment processes, cutting update downtime <strong>30%</strong>.</li>
+        </ul>
+      </article>
+    </section>
 
-        <article class="role">
-          <div class="role-top">
-            <div class="role-title-group">
-              <h3>Project Engineer · <span class="role-company">Evertz Microsystems</span></h3>
-            </div>
-            <span class="role-meta mono">07/2018 — 07/2019 · Bengaluru</span>
-          </div>
-          <ul>
-            <li>Wrote deployment scripts that cut manual deployment time from <strong>50 minutes to 4</strong>.</li>
-            <li>Streamlined cross-team deployment processes, cutting update downtime <strong>30%</strong>.</li>
-          </ul>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <section id="projects">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 class="section-title display">Open-source projects</h2>
-        <span class="section-tag">03</span>
+    <section class="sheet" id="projects">
+      <div class="sheet-head">
+        <span class="sheet-num">03</span>
+        <h2 class="sheet-title">Open-source projects</h2>
       </div>
       <div class="project-grid">
-
         <div class="project-card">
           <span class="project-status">In progress</span>
           <h3>MCP server toolkit</h3>
           <p>A curated collection of production-quality MCP servers for tools that don't have official ones yet — real auth, error handling, and tests.</p>
-          <span class="project-signal mono">signal: ecosystem contribution</span>
+          <span class="project-signal">signal: ecosystem contribution</span>
         </div>
-
         <div class="project-card">
           <span class="project-status">In progress</span>
           <h3>Agentic orchestration library</h3>
           <p>A lightweight, opinionated library for multi-agent coordination — built-in memory and tool-calling patterns, scoped to a specific problem.</p>
-          <span class="project-signal mono">signal: technical depth</span>
+          <span class="project-signal">signal: technical depth</span>
         </div>
-
         <div class="project-card">
           <span class="project-status">In progress</span>
           <h3>AI-powered dev tool</h3>
           <p>A focused, installable tool — leading candidates are a CLI that validates MCP servers before deployment, or an AI-assisted PR review bot.</p>
-          <span class="project-signal mono">signal: practical utility</span>
+          <span class="project-signal">signal: practical utility</span>
         </div>
-
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="skills">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 class="section-title display">Skills</h2>
-        <span class="section-tag">04</span>
+    <section class="sheet" id="skills">
+      <div class="sheet-head">
+        <span class="sheet-num">04</span>
+        <h2 class="sheet-title">Skills</h2>
       </div>
       <div class="skill-groups">
         <div class="skill-group">
-          <span class="skill-group-label">Frontend</span>
+          <span class="label">Frontend</span>
           <div class="chip-row">
             <span class="chip">React.js</span><span class="chip">Next.js</span><span class="chip">TypeScript</span>
             <span class="chip">Redux</span><span class="chip">HTML5</span><span class="chip">CSS3</span>
@@ -766,61 +657,49 @@
           </div>
         </div>
         <div class="skill-group">
-          <span class="skill-group-label">Backend &amp; APIs</span>
+          <span class="label">Backend &amp; APIs</span>
           <div class="chip-row">
             <span class="chip">Node.js</span><span class="chip">RESTful APIs</span><span class="chip">GraphQL</span>
           </div>
         </div>
         <div class="skill-group">
-          <span class="skill-group-label">AI &amp; Agentic Systems</span>
+          <span class="label">AI &amp; Agentic</span>
           <div class="chip-row">
             <span class="chip">LLMs</span><span class="chip">RAG</span>
             <span class="chip">Model Context Protocol</span><span class="chip">Agentic AI patterns</span>
           </div>
         </div>
         <div class="skill-group">
-          <span class="skill-group-label">Languages</span>
+          <span class="label">Languages</span>
           <div class="chip-row">
             <span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Python</span><span class="chip">Java</span>
           </div>
         </div>
         <div class="skill-group">
-          <span class="skill-group-label">Tooling</span>
+          <span class="label">Tooling</span>
           <div class="chip-row">
             <span class="chip">Git</span><span class="chip">Jenkins</span><span class="chip">Jira</span><span class="chip">Postman</span><span class="chip">VS Code</span>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="education">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 class="section-title display">Education</h2>
-        <span class="section-tag">05</span>
+    <section class="sheet" id="education">
+      <div class="sheet-head">
+        <span class="sheet-num">05</span>
+        <h2 class="sheet-title">Education</h2>
       </div>
       <div class="edu-row">
-        <div>
-          <h3>Bachelor of Science, Computer Science</h3>
-          <p>MVJ College of Engineering, Bangalore</p>
-        </div>
+        <h3>Bachelor of Science, Computer Science</h3>
+        <p>MVJ College of Engineering, Bangalore</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-</main>
+    <footer class="site">
+      Bengaluru, India · Built with plain HTML/CSS, deployed on GitHub Pages
+    </footer>
 
-<footer class="site">
-  <div class="wrap">
-    <div class="contact-row">
-      <a class="pill-link primary" href="mailto:anand.pandey.careers@gmail.com">Email me</a>
-      <a class="pill-link" href="https://github.com/anandpandey1308" target="_blank" rel="noopener">GitHub ↗</a>
-      <a class="pill-link" href="https://linkedin.com/in/anandpandey1308" target="_blank" rel="noopener">LinkedIn ↗</a>
-    </div>
-    <p class="mono">Bengaluru, India · Built with plain HTML/CSS, deployed on GitHub Pages</p>
-  </div>
-</footer>
-
+  </main>
+</div>
 </body>
 </html>
